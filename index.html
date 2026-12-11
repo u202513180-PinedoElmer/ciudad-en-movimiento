@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <!-- Meta viewport para diseño adaptable (Responsive Web Design) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ciudad en Movimiento: plataforma de transporte urbano inclusivo con planificación inteligente, accesibilidad garantizada y asistencia simplificada.">
+    <title>Ciudad en Movimiento | Transporte Urbano Inclusivo</title>
+    <!-- Vinculación a la hoja de estilos externa -->
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- Principio HCI / WCAG: Enlace de salto para usuarios de teclado y lectores de pantalla -->
+    <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+    <!-- =====================================================================
+         ENCABEZADO GLOBAL Y NAVEGACIÓN INTERNA POR SEGMENTOS
+         ===================================================================== -->
+    <header id="inicio" class="encabezado-global" role="banner">
+        <div class="contenedor-encabezado">
+            <h1 class="marca-proyecto">Ciudad en Movimiento</h1>
+            <p class="lema-proyecto">
+                Información unificada de transporte urbano, planificación inteligente y movilidad sin barreras.
+            </p>
+        </div>
+
+        <!-- Navegación interna entre los tres perfiles de usuario -->
+        <nav class="navegacion-principal" aria-label="Selección de perfil de usuario">
+            <ul class="lista-nav-perfiles">
+                <li>
+                    <a href="#segmento-trabajadores" class="enlace-perfil">
+                        Trabajadores
+                    </a>
+                </li>
+                <li>
+                    <a href="#segmento-movilidad-reducida" class="enlace-perfil">
+                        Movilidad Reducida
+                    </a>
+                </li>
+                <li>
+                    <a href="#segmento-adultos-mayores" class="enlace-perfil">
+                        Adultos Mayores
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- =====================================================================
+         CONTENIDO PRINCIPAL: LAS TRES INTERFACES EN UN ÚNICO DOCUMENTO
+         ===================================================================== -->
+    <main id="contenido-principal" class="contenedor-principal">
+
+        <!-- =================================================================
+             SEGMENTO 1: TRABAJADORES
+             Enfoque HCI: Eficiencia, densidad informativa controlada y toma
+             de decisiones rápida con apoyo de IA predictiva.
+             ================================================================= -->
+        <section id="segmento-trabajadores" class="seccion-segmento interfaz-trabajadores" aria-labelledby="titulo-trabajadores">
+            
+            <!-- Encabezado propio del segmento -->
+            <header class="encabezado-segmento">
+                <span class="etiqueta-perfil">Perfil 1 · Eficiencia diaria</span>
+                <h2 id="titulo-trabajadores" class="titulo-segmento">Planificador para Trabajadores</h2>
+                <p class="descripcion-segmento">
+                    Compara rutas, tiempos y tarifas en tiempo real para llegar a tiempo a tu destino.
+                </p>
+            </header>
+
+            <!-- Buscador: Campos de origen y destino -->
+            <form class="formulario-ruta" action="#comparador-rutas" method="get" aria-label="Buscar ruta de trabajo">
+                <fieldset class="grupo-campos-ruta">
+                    <legend class="leyenda-oculta">Ingresa tu origen y destino</legend>
+
+                    <div class="campo-formulario">
+                        <label for="trabajador-origen">Origen</label>
+                        <input
+                            type="text"
+                            id="trabajador-origen"
+                            name="origen"
+                            placeholder="Ej. Estación Norte o ubicación actual"
+                            value="Av. Los Próceres 450"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo-formulario">
+                        <label for="trabajador-destino">Destino</label>
+                        <input
+                            type="text"
+                            id="trabajador-destino"
+                            name="destino"
+                            placeholder="Ej. Centro Financiero"
+                            value="Torre Empresarial Central"
+                            required
+                        >
+                    </div>
+
+                    <div class="acciones-formulario">
+                        <button type="submit" class="btn-primario">Comparar rutas</button>
+                    </div>
+                </fieldset>
+            </form>
+
+            <!-- Tarjeta de Recomendación Inteligente (Simulación de IA claramente identificada) -->
+            <article class="tarjeta-ia tarjeta-ia-trabajadores" aria-labelledby="titulo-ia-trabajadores">
+                <header class="encabezado-ia">
+                    <span class="insignia-simulacion-ia" aria-label="Función simulada de Inteligencia Artificial">
+                        Simulación IA · Predicción de tráfico
+                    </span>
+                    <h3 id="titulo-ia-trabajadores" class="titulo-tarjeta">
+                        Recomendación predictiva de ruta alternativa
+                    </h3>
+                </header>
+
+                <div class="cuerpo-ia">
+                    <p>
+                        <strong>Análisis predictivo:</strong> Se detecta congestión creciente en la Línea A (+18 min estimados en los próximos 15 minutos).
+                    </p>
+                    <p class="sugerencia-destacada">
+                        <strong>Ruta alternativa sugerida:</strong> Corredor Expreso 204 + Metro Línea 2. 
+                        Ahorro estimado de <strong>14 minutos</strong> con una tarifa total de <strong>$2.20</strong>.
+                    </p>
+                </div>
+
+                <!-- Control de usuario (Principio HCI: Autonomía sobre decisiones de IA) -->
+                <footer class="acciones-ia" role="group" aria-label="Acciones sobre la recomendación de IA">
+                    <button type="button" class="btn-aceptar">Aceptar sugerencia</button>
+                    <button type="button" class="btn-modificar">Modificar parámetros</button>
+                    <button type="button" class="btn-rechazar">Rechazar</button>
+                </footer>
+            </article>
+
+            <!-- Comparador de rutas, tiempos y tarifas -->
+            <section id="comparador-rutas" class="subseccion-comparador" aria-labelledby="titulo-comparador">
+                <h3 id="titulo-comparador" class="subtitulo-seccion">Comparador de rutas disponibles</h3>
+
+                <div class="contenedor-tabla-responsive">
+                    <table class="tabla-comparador">
+                        <caption>Comparación de rutas urbanas según tiempo estimado, transbordos y tarifa</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Ruta / Modo</th>
+                                <th scope="col">Tiempo estimado</th>
+                                <th scope="col">Tarifa</th>
+                                <th scope="col">Transbordos</th>
+                                <th scope="col">Estado</th>
+                                <th scope="col">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="fila-recomendada">
+                                <th scope="row">Expreso 204 + Metro L2</th>
+                                <td>28 min</td>
+                                <td>$2.20</td>
+                                <td>1 transbordo</td>
+                                <td><span class="estado-fluido">Fluido</span></td>
+                                <td><button type="button" class="btn-seleccionar">Elegir</button></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Bus Línea A (Directo)</th>
+                                <td>42 min</td>
+                                <td>$1.50</td>
+                                <td>0 transbordos</td>
+                                <td><span class="estado-demora">Demora (+18 min)</span></td>
+                                <td><button type="button" class="btn-seleccionar">Elegir</button></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Tren Urbano + Bus 11</th>
+                                <td>34 min</td>
+                                <td>$2.00</td>
+                                <td>1 transbordo</td>
+                                <td><span class="estado-moderado">Moderado</span></td>
+                                <td><button type="button" class="btn-seleccionar">Elegir</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Contenedor de apoyo: Alertas en tiempo real y Rutas favoritas -->
+            <div class="grid-apoyo-trabajadores">
+                
+                <!-- Alertas de incidentes en tiempo real -->
+                <aside class="panel-alertas" aria-labelledby="titulo-alertas" aria-live="polite">
+                    <h3 id="titulo-alertas" class="subtitulo-seccion">Alertas de incidentes en tiempo real</h3>
+                    <ul class="lista-alertas">
+                        <li class="alerta-item alerta-alta">
+                            <span class="etiqueta-alerta">Alta prioridad</span>
+                            <p><strong>Av. Central:</strong> Obras viales reducen un carril. Retraso promedio de 15 a 20 minutos en buses troncales.</p>
+                            <time datetime="2026-12-11T11:15">Actualizado hace 10 min</time>
+                        </li>
+                        <li class="alerta-item alerta-media">
+                            <span class="etiqueta-alerta">Aviso operativo</span>
+                            <p><strong>Estación Sur:</strong> Alta afluencia de pasajeros en andén 2. Se recomienda abordar en coches traseros.</p>
+                            <time datetime="2026-12-11T11:20">Actualizado hace 5 min</time>
+                        </li>
+                    </ul>
+                </aside>
+
+                <!-- Guardado de rutas frecuentes (Favoritos) -->
+                <aside class="panel-favoritos" aria-labelledby="titulo-favoritos">
+                    <h3 id="titulo-favoritos" class="subtitulo-seccion">Rutas frecuentes guardadas</h3>
+                    <ul class="lista-favoritos">
+                        <li class="favorito-item">
+                            <div class="info-favorito">
+                                <strong>Casa → Oficina Central</strong>
+                                <span>Expreso 204 · 28 min habitualmente</span>
+                            </div>
+                            <button type="button" class="btn-secundario">Usar ruta</button>
+                        </li>
+                        <li class="favorito-item">
+                            <div class="info-favorito">
+                                <strong>Oficina → Gimnasio Norte</strong>
+                                <span>Metro L2 · 19 min habitualmente</span>
+                            </div>
+                            <button type="button" class="btn-secundario">Usar ruta</button>
+                        </li>
+                    </ul>
+                    <button type="button" class="btn-guardar-favorito">+ Guardar búsqueda actual en favoritos</button>
+                </aside>
+
+            </div>
+        </section>
+
+        <!-- =================================================================
+             SEGMENTO 2: PERSONAS CON MOVILIDAD REDUCIDA
+             Enfoque HCI: Accesibilidad universal, verificación transparente
+             de infraestructura y salida multimodal (visual y auditiva).
+             ================================================================= -->
+        <section id="segmento-movilidad-reducida" class="seccion-segmento interfaz-accesible" aria-labelledby="titulo-movilidad">
+            
+            <header class="encabezado-segmento">
+                <span class="etiqueta-perfil">Perfil 2 · Accesibilidad garantizada</span>
+                <h2 id="titulo-movilidad" class="titulo-segmento">Rutas para Personas con Movilidad Reducida</h2>
+                <p class="descripcion-segmento">
+                    Planifica recorridos libres de barreras físicas, verifica el estado de rampas y ascensores, y recibe guía visual y auditiva.
+                </p>
+            </header>
+
+            <!-- Buscador de destino y Filtros de accesibilidad -->
+            <form class="formulario-accesibilidad" action="#ruta-accesible-recomendada" method="get" aria-label="Buscar ruta accesible">
+                
+                <div class="campo-formulario buscador-destino-accesible">
+                    <label for="movilidad-destino">¿A dónde deseas llegar?</label>
+                    <input
+                        type="search"
+                        id="movilidad-destino"
+                        name="destino_accesible"
+                        placeholder="Ej. Hospital Universitario o Parque Central"
+                        value="Hospital Universitario"
+                        required
+                    >
+                </div>
+
+                <!-- Filtros específicos de accesibilidad agrupados semánticamente -->
+                <fieldset class="filtros-accesibilidad">
+                    <legend>Filtros de accesibilidad requeridos</legend>
+                    <div class="grupo-checkbox">
+                        <label class="opcion-filtro">
+                            <input type="checkbox" name="filtro" value="rampas" checked>
+                            Solo unidades con rampa operativa
+                        </label>
+                        <label class="opcion-filtro">
+                            <input type="checkbox" name="filtro" value="ascensores" checked>
+                            Estaciones con ascensor en servicio
+                        </label>
+                        <label class="opcion-filtro">
+                            <input type="checkbox" name="filtro" value="sin_escaleras" checked>
+                            Recorridos sin escaleras ni desniveles altos
+                        </label>
+                        <label class="opcion-filtro">
+                            <input type="checkbox" name="filtro" value="espacio_silla">
+                            Espacio reservado para silla de ruedas
+                        </label>
+                        <label class="opcion-filtro">
+                            <input type="checkbox" name="filtro" value="piso_podotactil">
+                            Señalización podotáctil en andenes
+                        </label>
+                    </div>
+                </fieldset>
+
+                <div class="acciones-formulario">
+                    <button type="submit" class="btn-primario">Buscar rutas accesibles</button>
+                </div>
+            </form>
+
+            <!-- Tarjeta de Ruta Accesible Recomendada (Simulación de IA) -->
+            <article id="ruta-accesible-recomendada" class="tarjeta-ia tarjeta-ia-accesible" aria-labelledby="titulo-ia-movilidad">
+                <header class="encabezado-ia">
+                    <span class="insignia-simulacion-ia" aria-label="Función simulada de Inteligencia Artificial">
+                        Simulación IA · Recomendación accesible personalizada
+                    </span>
+                    <h3 id="titulo-ia-movilidad" class="titulo-tarjeta">
+                        Ruta recomendada: Bus Piso Bajo 301 → Estación Hospital
+                    </h3>
+                </header>
+
+                <div class="cuerpo-ia">
+                    <p>
+                        <strong>Por qué recomendamos esta ruta:</strong> Evita el cruce peatonal sin rebaje de Av. Libertad y garantiza acceso a nivel en todo el trayecto.
+                    </p>
+                    <ul class="resumen-ruta-accesible">
+                        <li><strong>Tiempo estimado:</strong> 32 minutos (ritmo cómodo con margen de abordaje).</li>
+                        <li><strong>Caminata o desplazamiento en acera:</strong> 180 metros en superficie plana.</li>
+                        <li><strong>Accesibilidad verificada:</strong> Rampa automática confirmada y ascensor de salida operativo.</li>
+                    </ul>
+                </div>
+
+                <!-- Control para modificar preferencias y ver alternativas -->
+                <footer class="acciones-ia" role="group" aria-label="Opciones de personalización de ruta accesible">
+                    <button type="button" class="btn-primario">Iniciar recorrido</button>
+                    <button type="button" class="btn-modificar">Modificar preferencias</button>
+                    <button type="button" class="btn-alternativas">Seleccionar otra alternativa (2 disponibles)</button>
+                </footer>
+            </article>
+
+            <!-- Estado de infraestructura (Rampas y Ascensores) -->
+            <section class="panel-infraestructura" aria-labelledby="titulo-infraestructura">
+                <h3 id="titulo-infraestructura" class="subtitulo-seccion">Estado en vivo de rampas y ascensores</h3>
+                <p class="ayuda-texto">Los estados incluyen etiquetas textuales claras para no depender únicamente del color.</p>
+
+                <ul class="lista-infraestructura">
+                    <li class="infra-item estado-operativo">
+                        <strong>Estación Alameda · Ascensor Norte:</strong>
+                        <span class="etiqueta-estado">Operativo</span>
+                        <span class="detalle-estado">Verificado hace 4 minutos.</span>
+                    </li>
+                    <li class="infra-item estado-operativo">
+                        <strong>Bus Piso Bajo 301 (Unidad #48) · Rampa eléctrica:</strong>
+                        <span class="etiqueta-estado">Operativa</span>
+                        <span class="detalle-estado">Espacio para silla de ruedas disponible.</span>
+                    </li>
+                    <li class="infra-item estado-fuera-servicio">
+                        <strong>Estación Plaza Mayor · Ascensor Sur:</strong>
+                        <span class="etiqueta-estado">Fuera de servicio</span>
+                        <span class="detalle-estado">En mantenimiento. La IA ha excluido esta estación de tu ruta.</span>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- Indicaciones visuales y auditivas -->
+            <section class="panel-indicaciones-multimodales" aria-labelledby="titulo-indicaciones-accesibles">
+                <h3 id="titulo-indicaciones-accesibles" class="subtitulo-seccion">Indicaciones visuales y auditivas</h3>
+
+                <!-- Botón prominente para escuchar indicaciones (simulación de síntesis de voz) -->
+                <div class="barra-audio-accesible">
+                    <button type="button" class="btn-audio-guia" aria-describedby="desc-audio-accesible">
+                        Escuchar indicaciones en voz alta
+                    </button>
+                    <p id="desc-audio-accesible" class="texto-soporte-audio">
+                        Activa la lectura guiada paso a paso con alertas sonoras de paradas y rampas (simulación de interfaz auditiva).
+                    </p>
+                </div>
+
+                <!-- Indicaciones visuales equivalentes -->
+                <ol class="lista-indicaciones-visuales">
+                    <li>
+                        <strong>Paso 1 (Acceso):</strong> Dirígete al paradero Alameda por la acera este (pendiente suave y piso podotáctil continuo).
+                    </li>
+                    <li>
+                        <strong>Paso 2 (Abordaje):</strong> Aborda el Bus 301 por la puerta central con rampa desplegable.
+                    </li>
+                    <li>
+                        <strong>Paso 3 (Descenso):</strong> Desciende en la parada Hospital Universitario (4.ª parada). El ingreso principal cuenta con rampa fija.
+                    </li>
+                </ol>
+            </section>
+        </section>
+
+        <!-- =================================================================
+             SEGMENTO 3: ADULTOS MAYORES
+             Enfoque HCI: Reducción de carga cognitiva, tipografía ampliada,
+             alto contraste, interacción por voz e instrucciones sencillas.
+             ================================================================= -->
+        <section id="segmento-adultos-mayores" class="seccion-segmento interfaz-adultos-mayores" aria-labelledby="titulo-adultos-mayores">
+            
+            <!-- Encabezado con títulos grandes -->
+            <header class="encabezado-segmento encabezado-simplificado">
+                <span class="etiqueta-perfil etiqueta-grande">Perfil 3 · Modo sencillo</span>
+                <h2 id="titulo-adultos-mayores" class="titulo-grande">Viaje Fácil para Adultos Mayores</h2>
+                <p class="texto-grande">
+                    Dinos a dónde quieres ir usando tu voz o escribiendo el lugar. Te guiaremos paso a paso.
+                </p>
+            </header>
+
+            <!-- Menú de navegación propio y simplificado para este segmento -->
+            <nav class="menu-simplificado" aria-label="Menú rápido para adultos mayores">
+                <ul class="lista-menu-grande">
+                    <li><a href="#buscador-voz-mayor" class="boton-menu-grande">Buscar viaje</a></li>
+                    <li><a href="#asistente-voz-emergente" class="boton-menu-grande">Hablar con asistente</a></li>
+                    <li><a href="#guia-paso-a-paso" class="boton-menu-grande">Ver mis pasos</a></li>
+                    <li><a href="#inicio" class="boton-menu-grande">Cambiar perfil</a></li>
+                </ul>
+            </nav>
+
+            <!-- Planificador simplificado: Buscador de destino + Botón grande de micrófono -->
+            <form id="buscador-voz-mayor" class="formulario-simplificado" action="#guia-paso-a-paso" method="get" aria-label="Planificador de viaje sencillo">
+                <div class="campo-grande">
+                    <label for="mayor-destino" class="etiqueta-input-grande">¿A dónde desea ir hoy?</label>
+                    <input
+                        type="text"
+                        id="mayor-destino"
+                        name="destino_mayor"
+                        class="input-grande"
+                        placeholder="Ejemplo: Clínica San José o Mercado Central"
+                        value="Clínica San José"
+                    >
+                </div>
+
+                <div class="acciones-grandes">
+                    <button type="submit" class="btn-grande-primario">Buscar mi viaje</button>
+                    <button type="button" class="btn-microfono-grande" aria-describedby="ayuda-microfono">
+                        Presionar para hablar (Micrófono)
+                    </button>
+                </div>
+                <p id="ayuda-microfono" class="texto-ayuda-grande">
+                    Presione el botón del micrófono y diga claramente el nombre del lugar al que desea ir.
+                </p>
+            </form>
+
+            <!-- Interfaz Emergente Simulada: Asistente Conversacional por Voz -->
+            <aside id="asistente-voz-emergente" class="interfaz-emergente-voz" role="region" aria-labelledby="titulo-asistente-voz" aria-live="assertive">
+                <header class="encabezado-asistente-voz">
+                    <span class="insignia-simulacion-ia">
+                        Simulación de Interfaz Emergente · Asistente Conversacional por Voz
+                    </span>
+                    <h3 id="titulo-asistente-voz" class="titulo-mediano-grande">
+                        Confirmación de destino reconocido
+                    </h3>
+                </header>
+
+                <div class="dialogo-asistente">
+                    <p class="mensaje-usuario-voz">
+                        <strong>Usted dijo:</strong> “Llévame a la Clínica San José, por favor.”
+                    </p>
+                    <p class="mensaje-sistema-voz">
+                        <strong>Asistente de voz:</strong> Entendí que desea ir a <strong>Clínica San José (Av. Salud 210)</strong>. ¿Es correcto este destino?
+                    </p>
+                </div>
+
+                <!-- Controles claros para confirmar, corregir o cancelar -->
+                <div class="acciones-confirmacion-voz" role="group" aria-label="Confirmar, corregir o cancelar destino reconocido">
+                    <button type="button" class="btn-confirmar-grande">Sí, confirmar destino</button>
+                    <button type="button" class="btn-corregir-grande">Corregir destino</button>
+                    <button type="button" class="btn-cancelar-grande">Cancelar</button>
+                </div>
+            </aside>
+
+            <!-- Guía de viaje paso a paso con instrucciones sencillas -->
+            <section id="guia-paso-a-paso" class="panel-guia-sencilla" aria-labelledby="titulo-guia-mayor">
+                <h3 id="titulo-guia-mayor" class="titulo-mediano-grande">Su guía paso a paso hacia Clínica San José</h3>
+                <p class="resumen-sencillo">
+                    <strong>Tiempo total aproximado:</strong> 20 minutos · <strong>Un solo bus, sin transbordos.</strong>
+                </p>
+
+                <ol class="lista-pasos-sencillos">
+                    <li class="paso-sencillo">
+                        <span class="numero-paso">Paso 1</span>
+                        <p>Camine media cuadra hasta el <strong>Paradero Plaza Verde</strong> (el techo es de color azul).</p>
+                    </li>
+                    <li class="paso-sencillo">
+                        <span class="numero-paso">Paso 2</span>
+                        <p>Suba al <strong>Bus número 15 (color verde)</strong>. Tiene asientos preferenciales justo al entrar.</p>
+                    </li>
+                    <li class="paso-sencillo">
+                        <span class="numero-paso">Paso 3</span>
+                        <p>Quédese en el bus durante <strong>5 paradas</strong>. El bus anunciará cada parada por altavoz.</p>
+                    </li>
+                    <li class="paso-sencillo">
+                        <span class="numero-paso">Paso 4</span>
+                        <p>Baje en la parada <strong>Clínica San José</strong>. La puerta principal estará justo frente a usted.</p>
+                    </li>
+                </ol>
+            </section>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         PIE DE PÁGINA GLOBAL
+         ===================================================================== -->
+    <footer class="pie-global" role="contentinfo">
+        <p>
+            <strong>Ciudad en Movimiento</strong> · Prototipo académico de diseño UX/UI, HCI y accesibilidad web en HTML5 semántico.
+        </p>
+        <p class="nota-simulacion">
+            Nota: Las funciones de Inteligencia Artificial predictiva, recomendación accesible y asistente conversacional por voz se representan mediante simulaciones estructurales en HTML.
+        </p>
+        <p>
+            <a href="#inicio" class="enlace-volver-arriba">Volver al inicio</a>
+        </p>
+    </footer>
+
+</body>
+</html>
