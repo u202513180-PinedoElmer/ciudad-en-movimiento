@@ -1,0 +1,1182 @@
+/* ==========================================================================
+   CIUDAD EN MOVIMIENTO - HOJA DE ESTILOS PRINCIPAL (css/estilos.css)
+   Arquitectura: CSS3 puro | Regla cromática 60-30-10 | Accesibilidad WCAG AA+
+   Principios visuales: Jerarquía, Contraste, Proximidad, Equilibrio y Unidad
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. VARIABLES CSS (DESIGN TOKENS) Y SISTEMA DE DISEÑO
+   -------------------------------------------------------------------------- */
+:root {
+    /* Paleta 60-30-10 */
+    --color-fondo-60: #FFFFFF;          /* 60 %: Fondos y espacios de lectura */
+    --color-superficie-suave: #F4F7FA;  /* Apoyo sutil sobre blanco para jerarquía */
+    --color-primario-30: #173C60;       /* 30 %: Encabezados, navegación y estructura */
+    --color-primario-hover: #0F2942;    /* Estado hover del azul oscuro */
+    --color-acento-10: #146B50;         /* 10 %: Botones principales y confirmaciones */
+    --color-acento-hover: #0E503B;      /* Estado hover del verde */
+    --color-acento-suave: #EBF5F1;      /* Tinte suave para estados positivos */
+
+    /* Colores neutros y semánticos con alto contraste (WCAG AA/AAA) */
+    --color-texto-principal: #1A2433;
+    --color-texto-secundario: #475569;
+    --color-borde: #CBD5E1;
+    --color-borde-oscuro: #94A3B8;
+
+    /* Estados informativos (alertas e infraestructura) */
+    --color-alerta-texto: #991B1B;
+    --color-alerta-fondo: #FEF2F2;
+    --color-alerta-borde: #DC2626;
+    --color-aviso-texto: #854D0E;
+    --color-aviso-fondo: #FEFCE8;
+    --color-aviso-borde: #CA8A04;
+
+    /* Tipografía consistente */
+    --fuente-base: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --tamano-base: 1rem;                /* 16px */
+    --interlineado-base: 1.6;
+
+    /* Espaciado, radios y sombras (Equilibrio y Proximidad) */
+    --radio-sm: 6px;
+    --radio-md: 10px;
+    --radio-lg: 14px;
+    --sombra-suave: 0 2px 8px rgba(23, 60, 96, 0.08);
+    --sombra-media: 0 6px 18px rgba(23, 60, 96, 0.12);
+    --transicion: 0.2s ease-in-out;
+}
+
+/* --------------------------------------------------------------------------
+   2. RESET, BOX MODEL Y ACCESIBILIDAD BASE
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--fuente-base);
+    font-size: var(--tamano-base);
+    line-height: var(--interlineado-base);
+    color: var(--color-texto-principal);
+    background-color: var(--color-fondo-60);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Enlace de salto para navegación con teclado */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 1rem;
+    z-index: 1000;
+    padding: 0.75rem 1.25rem;
+    background-color: var(--color-acento-10);
+    color: var(--color-fondo-60);
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: var(--radio-sm);
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* Ocultar visualmente elementos solo para lectores de pantalla */
+.leyenda-oculta {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Estados de foco visibles y de alto contraste (WCAG 2.4.7) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+    outline: 3px solid var(--color-acento-10);
+    outline-offset: 3px;
+}
+
+/* Respeto a la preferencia del usuario por movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   3. ENCABEZADO GLOBAL Y NAVEGACIÓN INTERNA (30 % AZUL OSCURO)
+   -------------------------------------------------------------------------- */
+.encabezado-global {
+    background-color: var(--color-primario-30);
+    color: var(--color-fondo-60);
+    border-bottom: 4px solid var(--color-acento-10);
+    box-shadow: var(--sombra-media);
+}
+
+.contenedor-encabezado {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 1.25rem;
+}
+
+.marca-proyecto {
+    margin: 0 0 0.4rem;
+    font-size: clamp(1.75rem, 3vw, 2.35rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.lema-proyecto {
+    margin: 0;
+    max-width: 65ch;
+    font-size: 1.05rem;
+    color: #E2ECF5;
+}
+
+.navegacion-principal {
+    background-color: rgba(0, 0, 0, 0.16);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.lista-nav-perfiles {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0.75rem 1.5rem;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.enlace-perfil {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.6rem 1.25rem;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--color-fondo-60);
+    font-weight: 600;
+    text-decoration: none;
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    border-radius: var(--radio-sm);
+    transition: background-color var(--transicion), border-color var(--transicion);
+}
+
+.enlace-perfil:hover {
+    background-color: var(--color-acento-10);
+    border-color: var(--color-acento-10);
+}
+
+.enlace-perfil:focus-visible {
+    outline-color: var(--color-fondo-60);
+}
+
+/* --------------------------------------------------------------------------
+   4. CONTENEDOR PRINCIPAL Y ESTRUCTURA COMÚN DE SEGMENTOS (UNIDAD Y EQUILIBRIO)
+   -------------------------------------------------------------------------- */
+.contenedor-principal {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+}
+
+.seccion-segmento {
+    background-color: var(--color-fondo-60);
+    border: 1px solid var(--color-borde);
+    border-top: 6px solid var(--color-primario-30);
+    border-radius: var(--radio-lg);
+    padding: 2.25rem;
+    box-shadow: var(--sombra-suave);
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    scroll-margin-top: 1.5rem;
+}
+
+.encabezado-segmento {
+    border-bottom: 1px solid var(--color-borde);
+    padding-bottom: 1.25rem;
+}
+
+.etiqueta-perfil {
+    display: inline-block;
+    margin-bottom: 0.6rem;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--color-fondo-60);
+    background-color: var(--color-primario-30);
+    border-radius: 999px;
+}
+
+.titulo-segmento {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+    font-weight: 800;
+    color: var(--color-primario-30);
+    line-height: 1.25;
+}
+
+.descripcion-segmento {
+    margin: 0;
+    color: var(--color-texto-secundario);
+    max-width: 72ch;
+}
+
+.subtitulo-seccion {
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-primario-30);
+}
+
+/* --------------------------------------------------------------------------
+   5. COMPONENTES REUTILIZABLES: FORMULARIOS, BOTONES Y TARJETAS IA
+   -------------------------------------------------------------------------- */
+.campo-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.campo-formulario label {
+    font-weight: 700;
+    color: var(--color-primario-30);
+    font-size: 0.95rem;
+}
+
+.campo-formulario input[type="text"],
+.campo-formulario input[type="search"] {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.65rem 0.9rem;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--color-texto-principal);
+    background-color: var(--color-fondo-60);
+    border: 2px solid var(--color-borde-oscuro);
+    border-radius: var(--radio-sm);
+    transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+
+.campo-formulario input[type="text"]:focus,
+.campo-formulario input[type="search"]:focus {
+    border-color: var(--color-primario-30);
+    box-shadow: 0 0 0 3px rgba(23, 60, 96, 0.15);
+}
+
+/* Sistema unificado de botones (área táctil mínima 44px) */
+button {
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    min-height: 44px;
+    padding: 0.65rem 1.25rem;
+    border-radius: var(--radio-sm);
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: background-color var(--transicion), color var(--transicion), border-color var(--transicion), transform var(--transicion);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+/* Botones principales y confirmaciones (10 % Verde #146B50) */
+.btn-primario,
+.btn-aceptar,
+.btn-audio-guia,
+.btn-grande-primario,
+.btn-confirmar-grande {
+    background-color: var(--color-acento-10);
+    color: var(--color-fondo-60);
+    border-color: var(--color-acento-10);
+}
+
+.btn-primario:hover,
+.btn-aceptar:hover,
+.btn-audio-guia:hover,
+.btn-grande-primario:hover,
+.btn-confirmar-grande:hover {
+    background-color: var(--color-acento-hover);
+    border-color: var(--color-acento-hover);
+}
+
+/* Botones secundarios y de modificación (30 % Azul oscuro en contorno) */
+.btn-secundario,
+.btn-modificar,
+.btn-alternativas,
+.btn-seleccionar,
+.btn-guardar-favorito,
+.btn-corregir-grande {
+    background-color: var(--color-fondo-60);
+    color: var(--color-primario-30);
+    border-color: var(--color-primario-30);
+}
+
+.btn-secundario:hover,
+.btn-modificar:hover,
+.btn-alternativas:hover,
+.btn-seleccionar:hover,
+.btn-guardar-favorito:hover,
+.btn-corregir-grande:hover {
+    background-color: var(--color-primario-30);
+    color: var(--color-fondo-60);
+}
+
+/* Botones de rechazo o cancelación (Contraste claro sin romper paleta) */
+.btn-rechazar,
+.btn-cancelar-grande {
+    background-color: var(--color-fondo-60);
+    color: var(--color-alerta-texto);
+    border-color: var(--color-alerta-borde);
+}
+
+.btn-rechazar:hover,
+.btn-cancelar-grande:hover {
+    background-color: var(--color-alerta-texto);
+    color: var(--color-fondo-60);
+}
+
+/* Tarjetas de simulación de Inteligencia Artificial */
+.tarjeta-ia {
+    background-color: var(--color-superficie-suave);
+    border: 2px solid var(--color-primario-30);
+    border-left: 8px solid var(--color-acento-10);
+    border-radius: var(--radio-md);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.encabezado-ia {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.insignia-simulacion-ia {
+    display: inline-block;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-acento-10);
+    background-color: var(--color-acento-suave);
+    border: 1px solid var(--color-acento-10);
+    border-radius: 999px;
+}
+
+.titulo-tarjeta {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--color-primario-30);
+}
+
+.cuerpo-ia p {
+    margin: 0 0 0.65rem;
+}
+
+.cuerpo-ia p:last-child {
+    margin-bottom: 0;
+}
+
+.sugerencia-destacada {
+    padding: 0.85rem 1rem;
+    background-color: var(--color-fondo-60);
+    border-left: 4px solid var(--color-acento-10);
+    border-radius: var(--radio-sm);
+}
+
+.acciones-ia {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-top: 0.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   6. SEGMENTO 1: TRABAJADORES
+   -------------------------------------------------------------------------- */
+.formulario-ruta {
+    background-color: var(--color-superficie-suave);
+    padding: 1.25rem;
+    border-radius: var(--radio-md);
+    border: 1px solid var(--color-borde);
+}
+
+.grupo-campos-ruta {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 1rem;
+    align-items: end;
+}
+
+/* Tabla comparadora responsive */
+.contenedor-tabla-responsive {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-md);
+}
+
+.tabla-comparador {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    text-align: left;
+    background-color: var(--color-fondo-60);
+}
+
+.tabla-comparador caption {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-size: 0.9rem;
+    color: var(--color-texto-secundario);
+    background-color: var(--color-superficie-suave);
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.tabla-comparador thead th {
+    background-color: var(--color-primario-30);
+    color: var(--color-fondo-60);
+    padding: 0.9rem 1rem;
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+.tabla-comparador tbody th,
+.tabla-comparador tbody td {
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--color-borde);
+    vertical-align: middle;
+}
+
+.tabla-comparador tbody tr:last-child th,
+.tabla-comparador tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.fila-recomendada {
+    background-color: var(--color-acento-suave);
+}
+
+.fila-recomendada th {
+    color: var(--color-primario-30);
+    font-weight: 800;
+}
+
+/* Insignias de estado en tabla */
+.estado-fluido,
+.estado-moderado,
+.estado-demora {
+    display: inline-block;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    border-radius: 999px;
+}
+
+.estado-fluido {
+    color: var(--color-acento-10);
+    background-color: var(--color-acento-suave);
+    border: 1px solid var(--color-acento-10);
+}
+
+.estado-moderado {
+    color: var(--color-aviso-texto);
+    background-color: var(--color-aviso-fondo);
+    border: 1px solid var(--color-aviso-borde);
+}
+
+.estado-demora {
+    color: var(--color-alerta-texto);
+    background-color: var(--color-alerta-fondo);
+    border: 1px solid var(--color-alerta-borde);
+}
+
+/* Grid de paneles de apoyo: Alertas + Favoritos */
+.grid-apoyo-trabajadores {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.panel-alertas,
+.panel-favoritos {
+    background-color: var(--color-fondo-60);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-md);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.lista-alertas,
+.lista-favoritos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.alerta-item {
+    padding: 1rem;
+    border-radius: var(--radio-sm);
+    border-left: 5px solid var(--color-primario-30);
+    background-color: var(--color-superficie-suave);
+}
+
+.alerta-alta {
+    background-color: var(--color-alerta-fondo);
+    border-left-color: var(--color-alerta-borde);
+}
+
+.alerta-media {
+    background-color: var(--color-aviso-fondo);
+    border-left-color: var(--color-aviso-borde);
+}
+
+.etiqueta-alerta {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+}
+
+.alerta-alta .etiqueta-alerta {
+    color: var(--color-alerta-texto);
+}
+
+.alerta-media .etiqueta-alerta {
+    color: var(--color-aviso-texto);
+}
+
+.alerta-item p {
+    margin: 0 0 0.4rem;
+    font-size: 0.95rem;
+}
+
+.alerta-item time {
+    font-size: 0.85rem;
+    color: var(--color-texto-secundario);
+}
+
+.favorito-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 1rem;
+    background-color: var(--color-superficie-suave);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-sm);
+}
+
+.info-favorito {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.info-favorito strong {
+    color: var(--color-primario-30);
+}
+
+.info-favorito span {
+    font-size: 0.9rem;
+    color: var(--color-texto-secundario);
+}
+
+.btn-guardar-favorito {
+    margin-top: 1.25rem;
+    width: 100%;
+    border-style: dashed;
+}
+
+/* --------------------------------------------------------------------------
+   7. SEGMENTO 2: PERSONAS CON MOVILIDAD REDUCIDA
+   -------------------------------------------------------------------------- */
+.formulario-accesibilidad {
+    background-color: var(--color-superficie-suave);
+    padding: 1.5rem;
+    border-radius: var(--radio-md);
+    border: 1px solid var(--color-borde);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.filtros-accesibilidad {
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-sm);
+    padding: 1rem 1.25rem;
+    margin: 0;
+    background-color: var(--color-fondo-60);
+}
+
+.filtros-accesibilidad legend {
+    padding: 0 0.5rem;
+    font-weight: 700;
+    color: var(--color-primario-30);
+}
+
+.grupo-checkbox {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.opcion-filtro {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: var(--radio-sm);
+    border: 1px solid var(--color-borde);
+    background-color: var(--color-fondo-60);
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+.opcion-filtro:hover {
+    border-color: var(--color-primario-30);
+    background-color: var(--color-superficie-suave);
+}
+
+.opcion-filtro input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--color-acento-10);
+    flex-shrink: 0;
+}
+
+.resumen-ruta-accesible {
+    margin: 0.5rem 0 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+/* Estado de infraestructura (Rampas y Ascensores) */
+.panel-infraestructura,
+.panel-indicaciones-multimodales {
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-md);
+    padding: 1.5rem;
+    background-color: var(--color-fondo-60);
+}
+
+.ayuda-texto {
+    margin: -0.5rem 0 1rem;
+    font-size: 0.92rem;
+    color: var(--color-texto-secundario);
+}
+
+.lista-infraestructura {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+}
+
+.infra-item {
+    padding: 1rem;
+    border-radius: var(--radio-sm);
+    border: 1px solid var(--color-borde);
+    border-top: 4px solid var(--color-primario-30);
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.infra-item.estado-operativo {
+    border-top-color: var(--color-acento-10);
+    background-color: var(--color-fondo-60);
+}
+
+.infra-item.estado-fuera-servicio {
+    border-top-color: var(--color-alerta-borde);
+    background-color: var(--color-alerta-fondo);
+}
+
+.etiqueta-estado {
+    align-self: flex-start;
+    padding: 0.2rem 0.65rem;
+    font-size: 0.82rem;
+    font-weight: 800;
+    border-radius: 999px;
+}
+
+.estado-operativo .etiqueta-estado {
+    background-color: var(--color-acento-10);
+    color: var(--color-fondo-60);
+}
+
+.estado-fuera-servicio .etiqueta-estado {
+    background-color: var(--color-alerta-texto);
+    color: var(--color-fondo-60);
+}
+
+.detalle-estado {
+    font-size: 0.9rem;
+    color: var(--color-texto-secundario);
+}
+
+/* Barra de audio y lista de indicaciones visuales */
+.barra-audio-accesible {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.25rem;
+    background-color: var(--color-acento-suave);
+    border: 1.5px solid var(--color-acento-10);
+    border-radius: var(--radio-sm);
+}
+
+.texto-soporte-audio {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--color-primario-30);
+    flex: 1 1 280px;
+}
+
+.lista-indicaciones-visuales {
+    margin: 0;
+    padding-left: 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.lista-indicaciones-visuales li {
+    padding: 0.65rem 0.85rem;
+    background-color: var(--color-superficie-suave);
+    border-radius: var(--radio-sm);
+}
+
+/* --------------------------------------------------------------------------
+   8. SEGMENTO 3: ADULTOS MAYORES (ALTA LEGIBILIDAD Y BAJA CARGA COGNITIVA)
+   -------------------------------------------------------------------------- */
+.interfaz-adultos-mayores {
+    font-size: 1.125rem; /* 18px base para lectura cómoda */
+    line-height: 1.7;
+    gap: 2.25rem;
+}
+
+.etiqueta-grande {
+    font-size: 0.95rem;
+    padding: 0.35rem 1rem;
+}
+
+.titulo-grande {
+    margin: 0 0 0.65rem;
+    font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+    font-weight: 800;
+    color: var(--color-primario-30);
+    line-height: 1.2;
+}
+
+.texto-grande {
+    margin: 0;
+    font-size: 1.2rem;
+    color: var(--color-texto-principal);
+    max-width: 60ch;
+}
+
+.titulo-mediano-grande {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.4rem, 2.5vw, 1.75rem);
+    font-weight: 800;
+    color: var(--color-primario-30);
+}
+
+/* Menú de navegación simplificado con objetivos amplios */
+.lista-menu-grande {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 0.9rem;
+}
+
+.boton-menu-grande {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 54px;
+    padding: 0.85rem 1rem;
+    background-color: var(--color-primario-30);
+    color: var(--color-fondo-60);
+    font-size: 1.08rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: var(--radio-md);
+    border: 2px solid var(--color-primario-30);
+    transition: background-color var(--transicion), border-color var(--transicion);
+}
+
+.boton-menu-grande:hover {
+    background-color: var(--color-acento-10);
+    border-color: var(--color-acento-10);
+}
+
+/* Buscador simplificado y botón grande de micrófono */
+.formulario-simplificado {
+    background-color: var(--color-superficie-suave);
+    border: 2px solid var(--color-primario-30);
+    border-radius: var(--radio-md);
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.campo-grande {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.etiqueta-input-grande {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--color-primario-30);
+}
+
+.input-grande {
+    width: 100%;
+    min-height: 58px;
+    padding: 0.85rem 1.1rem;
+    font-family: inherit;
+    font-size: 1.2rem;
+    color: var(--color-texto-principal);
+    background-color: var(--color-fondo-60);
+    border: 2.5px solid var(--color-primario-30);
+    border-radius: var(--radio-sm);
+}
+
+.acciones-grandes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.btn-grande-primario,
+.btn-microfono-grande,
+.btn-confirmar-grande,
+.btn-corregir-grande,
+.btn-cancelar-grande {
+    min-height: 58px;
+    font-size: 1.12rem;
+    padding: 0.9rem 1.35rem;
+    border-radius: var(--radio-md);
+}
+
+.btn-microfono-grande {
+    background-color: var(--color-primario-30);
+    color: var(--color-fondo-60);
+    border-color: var(--color-primario-30);
+}
+
+.btn-microfono-grande:hover {
+    background-color: var(--color-primario-hover);
+    border-color: var(--color-primario-hover);
+}
+
+.texto-ayuda-grande {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--color-texto-secundario);
+}
+
+/* Interfaz emergente simulada: Asistente conversacional por voz */
+.interfaz-emergente-voz {
+    background-color: var(--color-fondo-60);
+    border: 3px solid var(--color-primario-30);
+    border-radius: var(--radio-lg);
+    padding: 1.75rem;
+    box-shadow: var(--sombra-media);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.encabezado-asistente-voz {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+}
+
+.dialogo-asistente {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.mensaje-usuario-voz,
+.mensaje-sistema-voz {
+    margin: 0;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radio-md);
+    font-size: 1.15rem;
+}
+
+.mensaje-usuario-voz {
+    background-color: var(--color-superficie-suave);
+    border-left: 6px solid var(--color-primario-30);
+}
+
+.mensaje-sistema-voz {
+    background-color: var(--color-acento-suave);
+    border-left: 6px solid var(--color-acento-10);
+}
+
+.acciones-confirmacion-voz {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+/* Guía paso a paso con instrucciones sencillas */
+.panel-guia-sencilla {
+    border: 2px solid var(--color-borde);
+    border-radius: var(--radio-md);
+    padding: 1.75rem;
+    background-color: var(--color-fondo-60);
+}
+
+.resumen-sencillo {
+    margin: 0 0 1.5rem;
+    padding: 1rem 1.25rem;
+    background-color: var(--color-acento-suave);
+    border: 1.5px solid var(--color-acento-10);
+    border-radius: var(--radio-sm);
+    color: var(--color-primario-30);
+    font-size: 1.15rem;
+}
+
+.lista-pasos-sencillos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.paso-sencillo {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.15rem 1.25rem;
+    background-color: var(--color-superficie-suave);
+    border: 1.5px solid var(--color-borde);
+    border-radius: var(--radio-md);
+}
+
+.numero-paso {
+    flex-shrink: 0;
+    padding: 0.35rem 0.9rem;
+    background-color: var(--color-primario-30);
+    color: var(--color-fondo-60);
+    font-weight: 800;
+    font-size: 1rem;
+    border-radius: 999px;
+}
+
+.paso-sencillo p {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+/* --------------------------------------------------------------------------
+   9. PIE DE PÁGINA GLOBAL (30 % AZUL OSCURO)
+   -------------------------------------------------------------------------- */
+.pie-global {
+    background-color: var(--color-primario-30);
+    color: var(--color-fondo-60);
+    padding: 2.25rem 1.5rem;
+    text-align: center;
+    border-top: 4px solid var(--color-acento-10);
+}
+
+.pie-global p {
+    max-width: 72ch;
+    margin: 0 auto 0.75rem;
+}
+
+.nota-simulacion {
+    font-size: 0.92rem;
+    color: #DCE7F2;
+}
+
+.enlace-volver-arriba {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-top: 0.5rem;
+    padding: 0.5rem 1.25rem;
+    background-color: var(--color-acento-10);
+    color: var(--color-fondo-60);
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: var(--radio-sm);
+    transition: background-color var(--transicion);
+}
+
+.enlace-volver-arriba:hover {
+    background-color: var(--color-acento-hover);
+}
+
+.enlace-volver-arriba:focus-visible {
+    outline-color: var(--color-fondo-60);
+}
+
+/* --------------------------------------------------------------------------
+   10. MEDIA QUERIES: DISEÑO RESPONSIVE (TABLET Y CELULAR)
+   -------------------------------------------------------------------------- */
+
+/* Tablet (hasta 1024px) */
+@media (max-width: 1024px) {
+    .contenedor-principal {
+        padding: 2rem 1.25rem 3rem;
+        gap: 2.75rem;
+    }
+
+    .seccion-segmento {
+        padding: 1.75rem;
+    }
+
+    .grupo-campos-ruta {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .grupo-campos-ruta .acciones-formulario {
+        grid-column: 1 / -1;
+    }
+
+    .grupo-campos-ruta .btn-primario {
+        width: 100%;
+    }
+
+    .grid-apoyo-trabajadores {
+        grid-template-columns: 1fr;
+    }
+
+    .acciones-confirmacion-voz {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Celular (hasta 640px) */
+@media (max-width: 640px) {
+    .contenedor-encabezado {
+        padding: 1.5rem 1rem 1rem;
+    }
+
+    .lista-nav-perfiles {
+        padding: 0.75rem 1rem;
+        flex-direction: column;
+    }
+
+    .enlace-perfil {
+        width: 100%;
+    }
+
+    .contenedor-principal {
+        padding: 1.5rem 0.9rem 2.5rem;
+        gap: 2rem;
+    }
+
+    .seccion-segmento {
+        padding: 1.25rem;
+        gap: 1.5rem;
+    }
+
+    .grupo-campos-ruta {
+        grid-template-columns: 1fr;
+    }
+
+    .acciones-ia {
+        flex-direction: column;
+    }
+
+    .acciones-ia button {
+        width: 100%;
+    }
+
+    .favorito-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .favorito-item .btn-secundario {
+        width: 100%;
+    }
+
+    .barra-audio-accesible .btn-audio-guia {
+        width: 100%;
+    }
+
+    .acciones-grandes {
+        grid-template-columns: 1fr;
+    }
+
+    .paso-sencillo {
+        flex-direction: column;
+        gap: 0.6rem;
+    }
+
+    .formulario-simplificado,
+    .interfaz-emergente-voz,
+    .panel-guia-sencilla {
+        padding: 1.25rem;
+    }
+}
